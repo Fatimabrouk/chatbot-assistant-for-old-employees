@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global base styles for high readability */
+:root {
+  --bg: 245 242 237;
+  --surface: 255 255 255;
+  --ink: 31 42 55;
+  --muted: 79 94 108;
+  --accent: 11 90 166;
+}
+
+html {
+  font-size: 18px;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply antialiased bg-sand text-ink font-sans leading-relaxed;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 16px;
+  z-index: 50;
+  padding: 8px 12px;
+  background: #0b5aa6;
+  color: #fff;
+  border-radius: 6px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container-pro {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.card {
+  @apply bg-white border border-border rounded-xl shadow-subtle;
+}
+
+.card-header {
+  @apply px-6 py-4 border-b border-border font-semibold text-ink text-lg;
+}
+
+.card-body {
+  @apply px-6 py-5 text-ink;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white hover:bg-accent-600 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border border-border bg-white px-5 py-3 text-base font-semibold text-ink hover:bg-mist transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent;
+}
+
+.input {
+  @apply block w-full rounded-lg border border-border bg-white px-4 py-3 text-base text-ink placeholder-gray-500 shadow-sm focus:border-accent focus:ring-accent;
+}
+
+.label {
+  @apply block text-base font-semibold text-ink mb-2;
+}
+
+.nav-link {
+  @apply flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-mist transition-colors;
+}
+
+.nav-link-active {
+  @apply bg-mist border border-border text-ink;
+}

@@ -15,7 +15,7 @@ This project provides a chatbot platform for old employees, integrating **backen
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/Iccecube/chatbot-assistant-for-old-employees.git
 cd chatbot-assistant-for-old-employees
 ```
 

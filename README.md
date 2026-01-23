@@ -1,52 +1,109 @@
-Chatbot Assistant for Old Employees
-This project provides a chatbot platform for old employees, integrating backend, frontend, Ollama AI, and PostgreSQL services, all containerized using Docker Compose.
-Prerequisites
+# 🤖 Chatbot Assistant for Old Employees
 
-A Google account to enable Google services (Tasks and Calendar)
+This project provides a chatbot platform for old employees, integrating **backend**, **frontend**, **Ollama AI**, and **PostgreSQL** services, all containerized using Docker Compose.
 
-Setup Instructions
-1. Clone the Repository
-bashgit clone <repository-url>
+---
+
+## 📋 Prerequisites
+
+- Docker and Docker Compose installed
+- A Google account to enable Google services (Tasks and Calendar)
+
+---
+
+## 🚀 Setup Instructions
+
+### 1️⃣ Clone the Repository
+```bash
+git clone <repository-url>
 cd chatbot-assistant-for-old-employees
-2. Configure Google Connection
-To enable Google Tasks and Calendar integration:
+```
 
-Go to the Google Cloud Console.
-Create a new project.
-Enable the Google Calendar API and Google Tasks API.
-Create OAuth 2.0 Client ID credentials:
+---
 
-Application type: Web app (depending on usage)
+### 2️⃣ Configure Google Connection
 
+To enable **Google Tasks** and **Google Calendar** integration:
 
-Download the credentials.json file.
-Place the credentials.json file inside the backend/src/main/resources folder of this project.
-Add your Gmail account as an allowed user in the OAuth consent screen settings.
+1. Go to the [**Google Cloud Console**](https://console.cloud.google.com/)
+2. **Create a new project**
+3. Enable the following APIs:
+   - ✅ **Google Calendar API**
+   - ✅ **Google Tasks API**
+4. Create **OAuth 2.0 Client ID** credentials:
+   - **Application type:** Web app
+5. **Download** the `credentials.json` file
+6. **Place** the `credentials.json` file inside:
+```
+   backend/src/main/resources/
+```
+7. Add your **Gmail account** as an allowed user in the OAuth consent screen settings
 
+> [!IMPORTANT]
+> Each user must create their own Google project and credentials file for proper authentication.
 
-⚠️ Important: Each user must create their own Google project and credentials file for proper authentication.
+---
 
-3. Start the Containers
+### 3️⃣ Start the Containers
+
 Build and run all services:
-bashdocker compose up --build
-This will start:
+```bash
+docker compose up --build
+```
 
-PostgreSQL on port 5432
-Ollama AI on port 11434
-Backend (Spring Boot) on port 8081
-Frontend (React/Next.js) on port 3000
+**This will start:**
 
-4. Initialize TinyLlama Model
+| Service | Port |
+|---------|------|
+| 🗄️ PostgreSQL | `5432` |
+| 🤖 Ollama AI | `11434` |
+| ⚙️ Backend (Spring Boot) | `8081` |
+| 🎨 Frontend (React/Next.js) | `3000` |
+
+---
+
+### 4️⃣ Initialize TinyLlama Model
+
 After Ollama is running, execute:
-bashdocker exec -it ollama ollama pull tinyllama
-This will download and initialize the tinyllama model (lightweight model to prevent timeouts) for the backend.
-5. Access the Application
+```bash
+docker exec -it ollama ollama pull tinyllama
+```
 
-Frontend: http://localhost:3000
-Backend: http://localhost:8081
+> **Note:** TinyLlama is a lightweight model used to prevent timeouts
 
-Notes Regarding the Project Design
-The following two requirements were handled externally and connected through a FastAPI but replaced here with a standard Ollama instance:
+---
 
-The chat is designed to be based on a RAG system with access to the company policies and internal procedures
-The skill map suggests skills based on a dataset by analyzing the chat history
+### 5️⃣ Access the Application
+
+- 🎨 **Frontend:** [http://localhost:3000](http://localhost:3000)
+- ⚙️ **Backend:** [http://localhost:8081](http://localhost:8081)
+
+---
+
+## 📝 Notes Regarding the Project Design
+
+> [!NOTE]
+> The following two requirements were handled externally and connected through a **FastAPI** but replaced here with a standard **Ollama** instance:
+
+- 📚 The chat is designed to be based on a **RAG system** with access to the company policies and internal procedures
+- 🎯 The skill map suggests skills based on a dataset by analyzing the chat history
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend:** Spring Boot
+- **Frontend:** React/Next.js
+- **Database:** PostgreSQL
+- **AI Model:** Ollama (TinyLlama)
+- **Containerization:** Docker & Docker Compose
+
+---
+
+## 📄 License
+
+[Add your license here]
+
+## 🤝 Contributing
+
+[Add contribution guidelines here]

@@ -1,180 +1,73 @@
-# Employee Learning Chatbot
+Chatbot Assistant for Old Employees
 
-A Spring Boot + React chatbot application with gamification features for helping employees stay updated with technology advancements.
+This project provides a chatbot platform for old employees, integrating backend, frontend, Ollama AI, and PostgreSQL services, all containerized using Docker Compose.
 
-## Features
 
-- 🤖 **AI Chatbot**: Powered by Ollama (llama2) running locally
-- 💬 **Chat History**: Full conversation history tracking
-- 🎮 **Gamification**: Points, levels, and achievements system
-- 🔒 **Privacy-First**: All data stays local with Ollama
-- 📚 **RAG Ready**: Architecture prepared for Retrieval-Augmented Generation
+A Google account to enable Google services (Tasks and Calendar)
 
-## Tech Stack
+Setup Instructions
+1. Clone the Repository
+git clone 
+cd chatbot-assistant-for-old-employees
 
-### Backend
-- Spring Boot 3.2.0
-- Java 17
-- H2 Database (in-memory, easily switchable to PostgreSQL)
-- WebFlux for Ollama API calls
-- JPA/Hibernate
 
-### AI
-- Ollama (llama2:latest)
-- RAG architecture (ready for implementation)
+2. Configure Google Connection
 
-## Prerequisites
+To enable Google Tasks and Calendar integration:
 
-1. **Java 17** or higher
-2. **Maven 3.6+**
-3. **Docker** (for Ollama)
-4. **Ollama container running**:
-   ```bash
-   docker start fullstackollama
-   ```
+Go to the Google Cloud Console
+.
 
-## Quick Start
+Create a new project.
 
-### 1. Start Ollama
-```bash
-# Your container is already set up
-docker start fullstackollama
+Enable the Google Calendar API and Google Tasks API.
 
-# Verify it's running
-curl http://localhost:11434/api/tags
-```
+Create OAuth 2.0 Client ID credentials:
 
-### 2. Run the Spring Boot Application
-```bash
-# From the project root directory
-mvn clean install
-mvn spring-boot:run
-```
+Application type:  Web app (depending on usage)
 
-The backend will start on `http://localhost:8080`
+Download the credentials.json file
 
-### 3. Access H2 Console (Optional)
-- URL: `http://localhost:8080/h2-console`
-- JDBC URL: `jdbc:h2:mem:chatbotdb`
-- Username: `sa`
-- Password: (leave empty)
+Place the credentials.json file inside the backend/src/main/resources folder of this project.
 
-## API Endpoints
+Add your Gmail account as an allowed user in the OAuth consent screen settings.
 
-### Chat Endpoints
-- `POST /api/chat/message` - Send a message to the chatbot
-- `GET /api/chat/history/{userId}` - Get full chat history
-- `GET /api/chat/history/{userId}/recent` - Get recent messages
+⚠️ Important: Each user must create their own Google project and credentials file for proper authentication.
 
-### User Endpoints
-- `GET /api/users` - Get all users
-- `GET /api/users/{id}` - Get user by ID
-- `POST /api/users` - Create new user
-- `POST /api/users/{id}/login` - Record user login
+3. Start the Containers
 
-### Gamification Endpoints
-- `GET /api/gamification/users/{userId}/achievements` - Get user achievements
-- `GET /api/gamification/users/{userId}/stats` - Get user stats
-- `GET /api/gamification/leaderboard` - Get top 10 users
+Build and run all services:
 
-## Testing the API
+docker compose up --build
 
-### Create a Test User
-```bash
-curl -X POST http://localhost:8080/api/users \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "john.doe",
-    "email": "john@company.com",
-    "password": "password123",
-    "fullName": "John Doe",
-    "department": "Engineering"
-  }'
-```
 
-### Send a Chat Message
-```bash
-curl -X POST http://localhost:8080/api/chat/message \
-  -H "Content-Type: application/json" \
-  -d '{
-    "userId": 1,
-    "message": "What is Spring Boot?"
-  }'
-```
+This will start:
 
-## Gamification System
+PostgreSQL on port 5432
 
-### Points System
-- **10 points** per message sent
-- Level up every **100 points**
-- Achievement completion awards bonus points
+Ollama AI on port 11434
 
-### Default Achievements
-- 🌟 First Steps (1 message)
-- 💬 Conversationalist (50 messages)
-- 🎓 Expert Learner (100 messages)
-- ⭐ Point Master (500 points)
-- 🚀 Rising Star (Level 5)
-- 👨‍💻 Tech Guru (Level 10)
+Backend (Spring Boot) on port 8081
 
-## RAG Implementation (TODO)
+Frontend (React/Next.js) on port 3000
 
-The architecture is ready for RAG. To implement:
+4. Initialize TinyLlama Model
 
-1. Choose a vector database (Chroma, Weaviate, Qdrant)
-2. Add embedding model (sentence-transformers)
-3. Implement document chunking and indexing
-4. Complete the `getContextForQuery()` method in `ChatService.java`
+After Ollama is running, execute:
 
-## Database Configuration
+docker exec -it ollama ollama pull tinyllama (lighweight modeli to prevent timeouts )
 
-### Switch to PostgreSQL
 
-Update `application.properties`:
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/chatbot
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
-```
+This will download and initialize the tinyllama model for the backend.
 
-## Project Structure
+5. Access the Application
 
-```
-src/main/java/com/company/chatbot/
-├── config/          # Configuration classes
-├── controller/      # REST controllers
-├── dto/             # Data Transfer Objects
-├── entity/          # JPA entities
-├── repository/      # Data repositories
-└── service/         # Business logic
-```
+Frontend: http://localhost:3000
 
-## Next Steps
+Backend: http://localhost:8081
 
-1. ✅ Set up React frontend
-2. ⬜ Implement RAG with vector database
-3. ⬜ Add user authentication (Spring Security)
-4. ⬜ Add WebSocket for real-time chat
-5. ⬜ Deploy to production
+Notes regarding the project design : 
+    - this two requirements were handled externally and connected through a fast api but replaced here with stadart ollama instance : 
+            the chat is designed to be based on a rag system with access to the company polices and internal procedures 
+            the skill map suggests skills based on a dataset by analysing the chat history 
 
-## Troubleshooting
-
-### Ollama not responding
-```bash
-# Check if container is running
-docker ps | grep fullstackollama
-
-# Restart if needed
-docker restart fullstackollama
-```
-
-### Port 8080 already in use
-Change the port in `application.properties`:
-```properties
-server.port=8081
-```
-
-## License
-
-MIT
